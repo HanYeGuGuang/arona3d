@@ -1,0 +1,15 @@
+name = "arona3d"
+main = "worker.js"
+compatibility_date = "2025-10-01"
+
+# 静态资源目录：dist-deploy（由 build-deploy-assets.sh 生成，含 glb 分片）
+[assets]
+directory = "../dist-deploy"
+binding = "ASSETS"
+# 让 Worker 先处理所有请求（否则 HTML 等静态文件会被 Assets 直接返回，注入垫片与 no-cache 都不会生效）
+run_worker_first = true
+
+# 以后在 Cloudflare 后台开通 R2 后，取消下面三行注释，Worker 会自动优先走 R2
+# [[r2_buckets]]
+# binding = "MODELS"
+# bucket_name = "arona3d-models"

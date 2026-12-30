@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 头上的光环 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#5fd7ff"
+        android:strokeWidth="4"
+        android:pathData="M36,30 a18,6 0 1,0 36,0 a18,6 0 1,0 -36,0" />
+    <!-- 头发/头部轮廓 -->
+    <path
+        android:fillColor="#dff2ff"
+        android:pathData="M54,36 m-17,0 a17,19 0 1,0 34,0 a17,19 0 1,0 -34,0" />
+    <!-- 眼睛 -->
+    <path
+        android:fillColor="#2b64a8"
+        android:pathData="M47,36 m-3.2,0 a3.2,4.2 0 1,0 6.4,0 a3.2,4.2 0 1,0 -6.4,0" />
+    <path
+        android:fillColor="#2b64a8"
+        android:pathData="M61,36 m-3.2,0 a3.2,4.2 0 1,0 6.4,0 a3.2,4.2 0 1,0 -6.4,0" />
+    <!-- 领结 -->
+    <path
+        android:fillColor="#8fe3ff"
+        android:pathData="M46,56 L54,60 L62,56 L62,66 L54,62 L46,66 Z" />
+</vector>

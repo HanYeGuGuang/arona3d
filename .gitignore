@@ -1,0 +1,23 @@
+node_modules/
+dist/
+dist-deploy/
+dist-deploy.zip
+.wrangler/
+AGENTS.md
+
+# 安卓
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/keystore/
+*.jks
+*.keystore
+*.apk
+*.aab
+
+# 上游副本
+ARONA3D/
+
+.DS_Store
+*.log
