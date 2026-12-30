@@ -1,12 +1,11 @@
 # ARONA3D · 站点部署 + 安卓壳
 
 [![Deploy ARONA3D](https://github.com/HanYeGuGuang/arona3d/actions/workflows/deploy.yml/badge.svg)](https://github.com/HanYeGuGuang/arona3d/actions/workflows/deploy.yml)
-[![Release](https://img.shields.io/github/v/release/HanYeGuGuang/arona3d?label=APK)](https://github.com/HanYeGuGuang/arona3d/releases)
 
 把 [Lumi083/ARONA3D](https://github.com/Lumi083/ARONA3D)（《蔚蓝档案》阿罗娜 3D 教室 Web 版）部署到自己的域名，并打包成安卓应用。
 
 - 线上示例：<https://arona3d.hanyeguguang.ccwu.cc/>
-- **安卓安装包**：见 [Releases](https://github.com/HanYeGuGuang/arona3d/releases)（APK 只含 WebView 壳，不含任何上游素材）
+- **安卓外壳**：源码在 `android/`，自行 `gradle assembleRelease` 出包（APK 只含 WebView 壳，不含任何上游素材）；暂不提供公开下载
 - 本仓库只包含**部署侧与安卓壳的自有代码**，不分发上游的美术/音频素材（版权归原作者与权利人，见 [THIRD_PARTY.md](THIRD_PARTY.md)）。
 
 ## 目录
