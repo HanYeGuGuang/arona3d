@@ -67,6 +67,25 @@ keytool -genkeypair -keystore app/keystore/arona3d.jks -storetype PKCS12 \
 | `dist-deploy` | 69 个文件，最大 20.0 MB |
 | 首屏（36 MB，4 Mbps） | 约 137 秒；缓存后秒开 |
 
+## 自动部署（GitHub Actions）
+
+`.github/workflows/deploy.yml`：push 到 `main`（改动 `site/**` 时）或手动 `workflow_dispatch`，会自动执行
+
+```
+clone 上游 → npm ci → vite build → glb 切片 → wrangler deploy
+```
+
+**一次性配置**：仓库 Settings → Secrets and variables → Actions 里加两个 secret
+
+| Secret | 值 | 说明 |
+| --- | --- | --- |
+| `CLOUDFLARE_API_TOKEN` | CF 后台创建的 API Token | 权限只要 `Account · Workers Scripts : Edit`（要再开 R2 时加 `Workers R2 Storage : Edit`） |
+| `CLOUDFLARE_ACCOUNT_ID` | 32 位 Account ID | CF 后台 Workers 页面右侧可见 |
+
+自定义域名（`*.hanyeguguang.ccwu.cc`）挂在 Worker 名字 `arona3d` 上，改名才会掉，重新 deploy 不会影响。
+
+注意：CI 每次运行会重新拉上游并构建，约 5–10 分钟；`node_modules` 用 `actions/cache` 缓存，命中后更快。
+
 ## 许可
 
 本仓库代码 MIT。上游素材与《蔚蓝档案》相关内容的权利归原作者，使用前请读上游 `RIGHTS.md` 与官方二创指南。

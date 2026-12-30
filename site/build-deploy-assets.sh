@@ -8,8 +8,9 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$(cd "$HERE/.." && pwd)/dist-deploy"
 UPSTREAM="${UPSTREAM:-$HERE/../ARONA3D}"
 
-if [ ! -d "$UPSTREAM" ]; then
+if [ ! -f "$UPSTREAM/package.json" ]; then
   echo "==> 克隆上游：https://github.com/Lumi083/ARONA3D"
+  rm -rf "$UPSTREAM"
   git clone --depth 1 https://github.com/Lumi083/ARONA3D.git "$UPSTREAM"
 fi
 
